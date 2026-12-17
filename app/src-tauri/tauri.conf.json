@@ -1,0 +1,112 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "帘镜",
+  "version": "0.1.0",
+  "identifier": "com.huangyue.lianjing",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "bubble",
+        "title": "帘镜 · 气泡",
+        "url": "index.html?win=bubble",
+        "width": 96,
+        "height": 96,
+        "resizable": false,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "focus": false,
+        "visible": true,
+        "x": 1600,
+        "y": 340,
+        "maximizable": false,
+        "minimizable": false,
+        "closable": false
+      },
+      {
+        "label": "panel",
+        "title": "帘镜",
+        "url": "index.html?win=panel",
+        "width": 360,
+        "height": 520,
+        "resizable": false,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "visible": false,
+        "center": false,
+        "maximizable": false,
+        "minimizable": false
+      },
+      {
+        "label": "notice",
+        "title": "帘镜 · 提示",
+        "url": "index.html?win=notice",
+        "width": 300,
+        "height": 104,
+        "resizable": false,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "focus": false,
+        "visible": false,
+        "maximizable": false,
+        "minimizable": false
+      },
+      {
+        "label": "pet",
+        "title": "帘镜 · 一二和布布",
+        "url": "pet.html",
+        "width": 336,
+        "height": 280,
+        "resizable": false,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "focus": false,
+        "visible": false,
+        "maximizable": false,
+        "minimizable": false
+      }
+    ],
+    "security": {
+      "csp": null
+    },
+    "trayIcon": {
+      "iconPath": "icons/tray-32.png",
+      "iconAsTemplate": false,
+      "tooltip": "帘镜 · 帘后之镜"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "resources": ["../../tools/**/*"],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["SimpChinese"]
+      }
+    }
+  }
+}

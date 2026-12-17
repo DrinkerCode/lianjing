@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>帘镜 · 一二和布布</title>
+    <meta name="description" content="帘镜的桌面宠物形态：一二和布布在键盘前陪着你工作" />
+  </head>
+  <body>
+    <div id="lj-probe" style="position:fixed;left:0;top:0;width:60px;height:60px;background:#00ff00;z-index:9999"></div>
+    <main class="bear-app">
+      <header class="scene-header">
+        <h1>一二和布布</h1>
+        <fieldset id="characters">
+          <legend class="visually-hidden">选择角色</legend>
+          <label><input type="radio" name="character" value="一二" checked /><span>一二</span></label>
+          <label><input type="radio" name="character" value="布布" /><span>布布</span></label>
+        </fieldset>
+        <label class="projection-setting"><input id="pet-key-projection" type="checkbox" /> 按键投影</label>
+      </header>
+      <div class="scene-stage">
+        <canvas id="bear-scene" width="600" height="500" role="img" aria-label="一二和布布坐在键盘和鼠标前">
+          一二和布布的动画需要浏览器支持 Canvas。
+        </canvas>
+        <div id="key-projections" aria-hidden="true"></div>
+        <div id="pet-badge" class="pet-badge" hidden></div>
+      </div>
+      <p class="bear-hint">按住头部揉一揉，拖动身体移动位置，右键唤起帘镜</p>
+      <p id="press-status" class="visually-hidden" role="status"></p>
+    </main>
+    <script type="module" src="/src/pet/main.ts"></script>
+  </body>
+</html>

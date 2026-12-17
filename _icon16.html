@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>body{margin:0;background:#eaf3fe;padding:16px;font:11px/1.3 "Microsoft YaHei"}
+.r{display:flex;gap:22px;align-items:flex-end;margin-bottom:16px}
+.c{display:grid;justify-items:center;gap:4px}
+.o{position:relative;display:grid;place-items:center}
+</style></head><body>
+<div class="r" id="r"></div>
+<script>
+const G={
+ timer:"M12 7v5l3 2|M12 3.5a8.5 8.5 0 100 17 8.5 8.5 0 000-17z|M9.5 2.5h5",
+ close:"M6 6l12 12|M18 6l-12 12",
+ plus:"M12 4v16|M4 12h16",
+ search:"M11 5a6 6 0 100 12 6 6 0 000-12z|M15.5 15.5l4.5 4.5",
+ play:"M8 4.5l11 7.5-11 7.5z",
+ pause:"M9 5v14|M15 5v14",
+ trash:"M4.5 7h15|M9 7V4.5h6V7|M7 7l1 13h8l1-13",
+ settings:"M12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7z|M12 2v3|M12 19v3|M2 12h3|M19 12h3|M5 5l2 2|M17 17l2 2|M19 5l-2 2|M7 17l-2 2",
+};
+const OCTO=(fill)=>`<svg viewBox="0 0 32 32" width="100%" height="100%" fill="none" preserveAspectRatio="none">
+<path d="M16 3.5c-5.9 0-10 3.5-10 8.6 0 3.6 2.5 6.1 6.1 6.1h7.8c3.6 0 6.1-2.5 6.1-6.1 0-5.1-4.1-8.6-10-8.6z" fill="${fill}"/>
+<ellipse cx="12.4" cy="12" rx="2" ry="2.2" fill="#fff"/><ellipse cx="19.6" cy="12" rx="2" ry="2.2" fill="#fff"/>
+<circle cx="12.5" cy="12.5" r="1.05" fill="#10395e"/><circle cx="19.7" cy="12.5" r="1.05" fill="#10395e"/>
+<path d="M10.6 21.5c-2.1 1.5-3.4 3.2-2.7 4.9.6 1.5 2.6 1.3 1.7-.5" stroke="${fill}" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M16 23c-1 1.7-1.2 3.7 0 5 1 1.1 2.6.5 1.7-1.2" stroke="${fill}" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M21.4 21.5c2.1 1.5 3.4 3.2 2.7 4.9-.6 1.5-2.6 1.3-1.7-.5" stroke="${fill}" stroke-width="2.5" stroke-linecap="round"/>
+</svg>`;
+function glyph(n,s,color){
+  const d=G[n].split("|").map(p=>`<path d="${p}"/>`).join("");
+  return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="position:absolute">${d}</svg>`;
+}
+const names=Object.keys(G);
+const sizes=[16,18,24,32];
+let html="";
+for(const sz of sizes){
+  html+=`<div class="c"><div class="r" style="gap:10px;margin:0">`;
+  for(const n of names){
+    html+=`<div class="o" style="width:${sz}px;height:${sz}px">${OCTO("#4a90ec")}${glyph(n,Math.round(sz*0.44),"#fff")}</div>`;
+  }
+  html+=`</div><span>${sz}px</span></div>`;
+}
+document.getElementById("r").innerHTML=html;
+</script></body></html>

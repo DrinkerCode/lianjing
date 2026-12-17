@@ -1,0 +1,103 @@
+/* 帘镜 · 设计令牌（蓝色八爪鱼）
+   深海蓝 / 晴空蓝 / 浅雾蓝 / 奶白，配一点点腮红粉和夕照橙做重点色。
+   规则：圆角偏大、阴影带蓝调、层次靠白蓝差 + 极浅描边。 */
+
+:root {
+  color-scheme: light;
+
+  /* 底色：雾蓝纸面 → 奶白卡片 */
+  --paper: #e7f2ff;
+  --surface: #ffffff;
+  --surface-2: #f3f9ff;
+  --surface-3: #e6f1fe;
+
+  /* 文字：深海蓝系 */
+  --ink: #10395e;
+  --ink-2: #3a648f;
+  --ink-3: #7895b6;
+
+  --line: #d7e8fa;
+  --line-strong: #b3d2f0;
+
+  /* 主色：章鱼蓝 */
+  --octo-700: #1f5fc4;
+  --octo-600: #2e77e5;
+  --octo-500: #4890ee;
+  --octo-400: #74b4f6;
+  --octo-300: #a9d6fb;
+
+  /* 旧令牌名沿用，保证模块不用改 */
+  --zhu: #2e77e5;
+  --zhu-wash: #e7f2ff;
+  --dai: #2f6fd0;
+  --dai-wash: #edf6ff;
+  --shi: #2fb2d6;
+  --shi-wash: #e2f7fd;
+  --huang: #e28a1c;
+  --huang-wash: #fff3e0;
+
+  --blush: #f7b3c4;
+  --aqua: #38b6de;
+  --on-accent: #ffffff;
+
+  --radius-1: 10px;
+  --radius-2: 14px;
+  --radius-3: 18px;
+  --pill: 999px;
+
+  --shadow: 0 12px 30px rgba(24, 72, 128, 0.16);
+  --shadow-sm: 0 4px 14px rgba(24, 72, 128, 0.1);
+  --shadow-blue: 0 6px 16px rgba(46, 119, 229, 0.28);
+
+  --font-round: "幼圆", "YouYuan", "Yuanti SC", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  --font-sans: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+  --font-serif: "幼圆", "YouYuan", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+
+  --ease: cubic-bezier(0.22, 0.68, 0.32, 1);
+  --dur: 180ms;
+
+  --panel-w: 360px;
+  --panel-h: 520px;
+  --bubble: 64px;
+}
+
+/* 深海夜：整体压到深蓝，仍然蓝 */
+[data-theme="ink"] {
+  color-scheme: dark;
+
+  --paper: #071a2e;
+  --surface: #0e2a45;
+  --surface-2: #123352;
+  --surface-3: #1a4268;
+
+  --ink: #e6f2ff;
+  --ink-2: #b4d0e9;
+  --ink-3: #7d9dbd;
+
+  --line: #1d4265;
+  --line-strong: #2c5d8c;
+
+  --octo-700: #79bdff;
+  --octo-600: #4c9bf5;
+  --octo-500: #3f87e0;
+  --octo-400: #2f6cb0;
+  --octo-300: #24507e;
+
+  --zhu: #63aaff;
+  --zhu-wash: #133253;
+  --dai: #85c3ff;
+  --dai-wash: #12314e;
+  --shi: #4fd2e8;
+  --shi-wash: #0e3244;
+  --huang: #f0b25c;
+  --huang-wash: #3a2a13;
+
+  --blush: #d58ea1;
+  --aqua: #45c6e8;
+  --on-accent: #0b2136;
+
+  --shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.32);
+  --shadow-blue: 0 6px 18px rgba(0, 0, 0, 0.36);
+}

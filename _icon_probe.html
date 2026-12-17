@@ -1,0 +1,68 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  body{margin:0;background:#eaf3fe;font:12px/1.4 "Microsoft YaHei",sans-serif;padding:14px}
+  .row{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+  .cell{display:grid;justify-items:center;gap:6px;width:96px}
+  .badge{width:32px;height:32px;border-radius:12px;display:grid;place-items:center;position:relative;
+    background:linear-gradient(160deg,#eaf5ff,#d3e7fb);border:1px solid rgba(120,170,225,.35)}
+  .badge.b{background:none;border:none}
+  svg.mark{position:absolute;inset:1px;width:30px;height:30px}
+  .glyph{position:relative;color:#fff;margin-top:3px}
+  .glyph2{position:relative;color:#2e77e5}
+  .wm{position:absolute;inset:0;opacity:.16}
+  h3{margin:0 0 8px;font-size:12px;color:#10395e}
+</style></head>
+<body>
+<h3>A 现状（线框图标）</h3>
+<div class="row" id="rowA"></div>
+<h3>B 章鱼徽章 + 白色图形</h3>
+<div class="row" id="rowB"></div>
+<h3>C 线框图标 + 章鱼水印</h3>
+<div class="row" id="rowC"></div>
+<script>
+const G = {
+ todo:["M4 5.5h6.5v6.5H4z","M11.5 6.5h9","M11.5 11h7","M4.5 9l1.6 1.6L8.5 7.2"],
+ timer:["M12 7v5l3 2","M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z","M9.5 2.5h5"],
+ note:["M5.5 3.5h9l4 4v13h-13z","M14.5 3.5v4h4","M8 11h8","M8 15h6"],
+ clip:["M8.5 5.5H18v12H8.5z","M15 5.5V3.5H5v12h2"],
+ cmd:["M3.5 6.5l4 5.5-4 5.5","M11 18h9"],
+ gpu:["M7.5 7.5h9v9h-9z","M4 4h3M4 8h3M4 12h3M4 16h3M4 20h3M17 4h3M17 8h3M17 12h3M17 16h3M17 20h3"],
+ formula:["M5 5h7l-4 7 4 7H5","M15 12h5","M17.5 9.5v5"],
+ runs:["M3.5 5.5h17v13h-17z","M3.5 9.5h17","M9.5 9.5v9","M14.5 9.5v9"],
+ dataset:["M3.5 7.5h6l2-2h9v13h-17z","M3.5 9.5h17"],
+ env:["M12 3.5l8 4-8 4-8-4z","M4 12l8 4 8-4","M4 16l8 4 8-4"],
+};
+const names = Object.keys(G);
+function glyph(n, size, cls){
+  const d = G[n].map(p=>`<path d="${p}"/>`).join("");
+  return `<svg class="${cls||''}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+}
+const OCTO = `<svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <defs><linearGradient id="og" x1="0" y1="0" x2="0.3" y2="1">
+    <stop offset="0" stop-color="#8ec9fb"/><stop offset="0.55" stop-color="#4a90ec"/><stop offset="1" stop-color="#2e6bd0"/>
+  </linearGradient></defs>
+  <path d="M16 4c-5.6 0-9.6 3.4-9.6 8.2 0 3.4 2.4 5.8 5.8 5.8h7.6c3.4 0 5.8-2.4 5.8-5.8C25.6 7.4 21.6 4 16 4z" fill="url(#og)"/>
+  <ellipse cx="12.8" cy="12.4" rx="1.9" ry="2.1" fill="#fff"/>
+  <ellipse cx="19.2" cy="12.4" rx="1.9" ry="2.1" fill="#fff"/>
+  <circle cx="12.9" cy="12.9" r="1" fill="#10395e"/><circle cx="19.3" cy="12.9" r="1" fill="#10395e"/>
+  <path d="M11 21c-2 1.4-3.2 3-2.6 4.6.5 1.4 2.4 1.2 1.6-.4" stroke="#4a90ec" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M16 22.4c-1 1.6-1.2 3.4 0 4.6.9 1 2.4.4 1.6-1.1" stroke="#4a90ec" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M21 21c2 1.4 3.2 3 2.6 4.6-.5 1.4-2.4 1.2-1.6-.4" stroke="#4a90ec" stroke-width="2.4" stroke-linecap="round"/>
+</svg>`;
+document.getElementById("rowA").innerHTML = names.map(n=>`<div class="cell"><div class="badge">${glyph(n,18,"glyph2")}</div><span>${n}</span></div>`).join("");
+document.getElementById("rowB").innerHTML = names.map(n=>`<div class="cell"><div class="badge b">${OCTO}${glyph(n,12,"glyph")}</div><span>${n}</span></div>`).join("");
+document.getElementById("rowC").innerHTML = names.map(n=>`<div class="cell"><div class="badge">${OCTO.replace('class="mark"','class="mark wm"')}${glyph(n,16,"glyph2")}</div><span>${n}</span></div>`).join("");
+</script>
+
+<h3>D 16px / 18px 下的 B 方案</h3>
+<div class="row" id="rowD"></div>
+<script>
+(function(){
+  const names=Object.keys(G);
+  const OCTO16 = OCTO;
+  document.getElementById('rowD').innerHTML = names.slice(0,5).map(n=><div class="cell"><div class="badge b" style="width:16px;height:16px"></div><div class="badge b" style="width:18px;height:18px"></div><span></span></div>).join('');
+})();
+</script>
+</body></html>

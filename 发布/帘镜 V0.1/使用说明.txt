@@ -1,0 +1,19 @@
+帘镜 · 悬浮式个人工作台  v0.1
+
+启动：双击本目录下的 lianjing.exe（桌面快捷方式指向它）。
+收起：屏幕右侧的 64px 气泡；点一下展开 360x520 面板。
+拖拽：按住气泡直接拖到任意位置，松手即记住，下次启动仍在原处；
+      按住不动只是点一下，照旧展开 / 收起面板。
+热键：Alt+Shift+Space 气泡 / 面板互换；面板失焦自动收回。
+托盘：右键托盘图标可「展开面板 / 收起到气泡 / 退出帘镜」。
+
+依赖：
+- WebView2 运行时（Win10 1809+ 一般已自带）
+- Python 3（公式出图、算力采集要用，需在 PATH 里，或设 LIANJING_PYTHON 指向解释器）
+- 数据：%APPDATA%\com.huangyue.lianjing\lianjing.db（设置页可导出 / 清除）
+
+本目录结构：
+  lianjing.exe        主程序
+  tools\formula\      公式 -> 透明 PNG（含 ClipFormulaToVisio.exe）
+  tools\gpu\          算力采集脚本
+  素材\公式\           转换结果归档

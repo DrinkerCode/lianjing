@@ -1,0 +1,7 @@
+﻿{
+    "OneDrive":  "\"C:\\Program Files\\Microsoft OneDrive\\OneDrive.exe\" /background",
+    "WallpaperEngine":  "\"D:\\Steam\\steamapps\\common\\wallpaper_engine\\wallpaper64.exe\" -silent",
+    "com.alicloud.smartdrive":  "D:\\aDrive\\aDrive.exe --openAtLogin",
+    "Steam":  "\"D:\\Steam\\steam.exe\" -silent",
+    "MicrosoftEdgeAutoLaunch_98769996E24836F99EC8617644423B4C":  "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --no-startup-window --win-session-start"
+}

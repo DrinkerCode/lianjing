@@ -1,0 +1,45 @@
+/* 帘镜 × 一二布布：状态徽标层。
+   布布的画布铺满透明窗口，徽标浮在头顶上方，用来显示待办与专注状态。 */
+
+.pet-badge {
+  position: absolute;
+  top: 1.5cqw;
+  left: 50%;
+  z-index: 2;
+  max-width: 88%;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(65, 43, 36, 0.82);
+  box-shadow: 0 2px 10px rgba(65, 43, 36, 0.28);
+  color: #fbf7f2;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: pet-badge-in 220ms ease-out both;
+  backdrop-filter: blur(2px);
+}
+
+.pet-badge[data-kind="ok"] {
+  background: rgba(58, 104, 78, 0.88);
+}
+
+.pet-badge[data-kind="alert"] {
+  background: rgba(150, 52, 44, 0.9);
+}
+
+.pet-badge[data-kind="timer"] {
+  background: rgba(88, 58, 46, 0.88);
+}
+
+@keyframes pet-badge-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -6px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
